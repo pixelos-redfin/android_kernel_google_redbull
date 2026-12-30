@@ -534,6 +534,12 @@ static int persistent_ram_buffer_map(phys_addr_t start, phys_addr_t size,
 {
 	int ret;
 
+	if (size <= sizeof(struct persistent_ram_buffer)) {
+		pr_err("persistent ram zone too small (%#llx bytes)\n",
+		       (unsigned long long)size);
+		return -EINVAL;
+	}
+
 	ret = _persistent_ram_buffer_map(start, size, memtype, &prz->vaddr);
 	if (ret)
 		return ret;
