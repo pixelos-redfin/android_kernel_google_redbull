@@ -3673,7 +3673,7 @@ skip_cross:
 	}
 
 	if (sit_end > ckpt_size || nat_end > ckpt_size) {
-		f2fs_msg(sbi->sb, KERN_ERR,
+		f2fs_err(sbi,
 			"Bitmaps do not fit the checkpoint pack: sit ends at %llu, nat at %llu, pack is %llu bytes",
 			sit_end, nat_end, ckpt_size);
 		return 1;
